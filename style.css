@@ -1,0 +1,94 @@
+<<<<<<< HEAD
+body{
+    width: 100vw;
+    height: 100vh;
+    background-image: url('./download.jpg');
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#screen{
+    border: 2px solid black;
+    background-color:#fbf7f1;
+    width: 80vw;
+    height: 60vh;
+}
+#inputbox {
+    margin-top: 10px;
+    border: 2px solid black;
+    width: 70vw;
+    margin-right: 25px;
+    padding: 5px;
+    height: 20px;
+    font-family: monospace;
+}
+
+h1 {
+    font-family: monospace;
+}
+
+button {
+    width: 15vh;
+    background-color: deeppink;
+    border: 2px solid black;
+    font-family: monospace;
+    padding: 5px;;
+
+}
+
+.message {
+    background-color: pink;
+    border: 2px solid rgb(246, 153, 168);
+    border-radius: 12px;
+    padding: 5px;
+    margin: 5px;
+    width: fit-content;
+=======
+body{
+    width: 100vw;
+    height: 100vh;
+    background-image: url('./download.jpg');
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#screen{
+    border: 2px solid black;
+    background-color:#fbf7f1;
+    width: 80vw;
+    height: 60vh;
+}
+#inputbox {
+    margin-top: 10px;
+    border: 2px solid black;
+    width: 70vw;
+    margin-right: 25px;
+    padding: 5px;
+    height: 20px;
+    font-family: monospace;
+}
+
+h1 {
+    font-family: monospace;
+}
+
+button {
+    width: 15vh;
+    background-color: deeppink;
+    border: 2px solid black;
+    font-family: monospace;
+    padding: 5px;;
+
+}
+
+.message {
+    background-color: pink;
+    border: 2px solid rgb(246, 153, 168);
+    border-radius: 12px;
+    padding: 5px;
+    margin: 5px;
+    width: fit-content;
+>>>>>>> a44ea86b9f76699f2d5a368a31951f6c7d16306c
+}
