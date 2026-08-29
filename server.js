@@ -1,31 +1,39 @@
 import { WebSocketServer } from "ws";
-
+import http from "http";
 
 let clients = [];
 
-const server = new WebSocketServer({
-    port:process.env.PORT || 8081
-})
+const PORT = process.env.PORT || 8081;
 
-server.on('connection',(socket) => {
-    clients.push(socket)
-    console.log('client connected');
+const server = http.createServer();
+
+const wss = new WebSocketServer({
+    server
+});
+
+wss.on("connection", (socket) => {
+    clients.push(socket);
+    console.log("client connected");
+
     socket.send("hello from the server");
 
+    socket.on("message", (message) => {
+        console.log(`Received: ${message}`);
 
-    socket.on('message',(message) => {
-        console.log(`Recieved:${message}`);
-        clients.forEach((socket)=>{
-            socket.send(`--:${message}`);
-        })
+        clients.forEach((client) => {
+            if (client.readyState === 1) {
+                client.send(`--: ${message}`);
+            }
+        });
     });
 
-    socket.on('close',() => {
-        console.log('client disconnected');
-        clients = clients.filter((client)=>{
-            return client!==socket;
-        })
+    socket.on("close", () => {
+        console.log("client disconnected");
+
+        clients = clients.filter((client) => client !== socket);
     });
 });
 
-console.log(`websocket running on ${process.env.PORT || 8081}`);
+server.listen(PORT, () => {
+    console.log(`WebSocket running on ${PORT}`);
+});
